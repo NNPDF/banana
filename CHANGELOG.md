@@ -8,6 +8,10 @@ This project does NOT adhere strictly to [Semantic Versioning](https://semver.or
 
 ## [Unreleased](https://github.com/NNPDF/banana/compare/v0.6.18...HEAD)
 
+### Fixed
+
+- Use the polarized toy input of the reference tables, which has $\bar u \neq \bar d$
+
 ## [0.6.18](https://github.com/NNPDF/banana/compare/v0.6.17...v0.6.18) - 2026-11-02
 
 ### Changed

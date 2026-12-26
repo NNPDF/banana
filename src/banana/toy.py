@@ -123,7 +123,12 @@ class toyPDF_unpolarized(MockPDF):
 
 
 class toyPDF_polarized(MockPDF):
-    """ToyLH polarized implementation."""
+    """ToyLH polarized implementation.
+
+    Eq. (4.57) of hep-ph/0511119 has ubar = dbar, but the reference tables 16-18
+    of the same paper (also the one of the input) are obtained with
+    ubar/dbar = 0.9/1.1, with the same sum. Here we follow the tables.
+    """
 
     def __init__(self):
         N_uv = 1.3
@@ -143,9 +148,11 @@ class toyPDF_polarized(MockPDF):
         xuv = lambda x: N_uv * x**auv * (1e0 - x) ** buv * (1 + 3 * x)
         xdv = lambda x: N_dv * x**adv * (1e0 - x) ** bdv * (1 + 4 * x)
         xg = lambda x: N_g * x**ag * (1e0 - x) ** bg
-        xdbar = lambda x: N_db * x**adb * (1e0 - x) ** bdb
-        xubar = xdbar
-        xs = lambda x: fs * xdbar(x)
+        # average of ubar and dbar
+        xqbar = lambda x: N_db * x**adb * (1e0 - x) ** bdb
+        xdbar = lambda x: 1.1 * xqbar(x)
+        xubar = lambda x: 0.9 * xqbar(x)
+        xs = lambda x: fs * xqbar(x)
         xsbar = xs
 
         self.xpdf = {}
